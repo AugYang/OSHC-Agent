@@ -1,4 +1,4 @@
-from model.fatory import EmbeddingsFactory
+from model.factory import EmbeddingsFactory
 from utils.config_handler import chroma_conf
 from unittest.mock import patch
 

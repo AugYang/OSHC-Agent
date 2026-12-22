@@ -6,7 +6,7 @@ from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from model.fatory import EmbeddingsFactory
+from model.factory import EmbeddingsFactory
 from model.ollama_embeddings import OllamaEmbeddings
 from rag.local_embeddings import LocalPolicyEmbeddings
 from utils.config_handler import chroma_conf

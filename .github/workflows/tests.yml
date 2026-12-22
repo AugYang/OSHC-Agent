@@ -1,0 +1,49 @@
+name: 自动化测试
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: "3307"
+      MYSQL_USER: root
+      MYSQL_DATABASE: oshc_ci
+      ANONYMIZED_TELEMETRY: "False"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装锁定的依赖
+        run: |
+          python -m pip install uv
+          uv sync --locked --group backend
+      - name: 初始化独立测试库并运行测试
+        run: |
+          set -euo pipefail
+          export DJANGO_SECRET_KEY="$(openssl rand -hex 32)"
+          export DEMO_PASSWORD="$(openssl rand -hex 24)"
+          export MYSQL_PASSWORD="$(openssl rand -hex 24)"
+          for value in "$DJANGO_SECRET_KEY" "$DEMO_PASSWORD" "$MYSQL_PASSWORD"; do
+            echo "::add-mask::$value"
+          done
+          export MYSQL_ROOT_PASSWORD="$MYSQL_PASSWORD"
+          docker run -d --name oshc-test-db --rm \
+            -e MYSQL_ROOT_PASSWORD -e MYSQL_ROOT_HOST='%' \
+            -p "127.0.0.1:$MYSQL_PORT:3306" mysql:8.4
+          trap 'docker stop oshc-test-db' EXIT
+          timeout 120 bash -c 'until docker exec -e MYSQL_PWD="$MYSQL_PASSWORD" oshc-test-db mysql -h 127.0.0.1 -uroot -e "SELECT 1" >/dev/null 2>&1; do sleep 2; done'
+          uv run --locked --group backend python -m pytest -q --tb=short

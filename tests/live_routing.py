@@ -4,7 +4,7 @@ import os
 import pytest
 from dotenv import load_dotenv
 
-from model.fatory import ChatModelFactory
+from model.factory import ChatModelFactory
 
 
 # This independent probe never loads application prompts, records or tools.

@@ -13,7 +13,7 @@ from agent.language import LanguageMode, SupportState, explicit_mode, reply_lang
 from agent.tools.agent_tools import build_tools
 from agent.tools.middleware import monitor_model, monitor_tool, support_prompt
 from agent.telemetry import trace, timed
-from model.fatory import ChatModelFactory
+from model.factory import ChatModelFactory
 from rag.rag_service import RagSummarizeService
 from utils.config_handler import agent_conf
 from utils.logger_handler import logger

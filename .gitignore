@@ -22,8 +22,7 @@ wheels/
 chroma_db/
 logs/
 md5.text
-data/external/*
-!data/external/README.txt
+data/external/
 
 # Editor and OS metadata
 .vscode/
