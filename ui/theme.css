@@ -1,0 +1,61 @@
+[data-testid="stApp"] {
+  background: radial-gradient(ellipse at 16% 0%, #e1f6f4, transparent 55%),
+              radial-gradient(ellipse at 96% 16%, #e8f0ff, transparent 54%), #f9fcfd;
+}
+[data-testid="stHeader"] {background: transparent}
+.stMainBlockContainer {max-width: 1040px; padding: 3.7rem 2rem 6rem}
+.st-key-mast {padding-bottom: 1rem; border-bottom: 1px solid #cfe3e7}
+.brand {display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:750;letter-spacing:-.04em}
+.brand span {background:linear-gradient(145deg,#27c4b5,#00657b);color:white;
+  border-radius:11px;width:36px;text-align:center;line-height:36px;box-shadow:0 4px 10px #006e7826}
+.brand small {font:700 10px system-ui;letter-spacing:.1em;color:#006a65;background:#cef0ea;
+  border:1px solid #addfd9;border-radius:6px;padding:4px 6px}
+.disclaimer {text-align:center;font-size:.78rem;color:#506978;line-height:1.6}
+.welcome {text-align:center;margin:0 auto 8px}
+.st-key-shield {margin-top:clamp(4px,4vh,56px)}
+.st-key-shield img {filter:drop-shadow(0 10px 15px #07898d26)}
+.welcome h1 {font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.04em;margin:0;padding:0 0 10px;color:#103448}
+.welcome p {color:#516c7a;font-size:.96rem;margin:0}
+.st-key-composer, .st-key-examples {max-width:780px;margin:auto}
+.st-key-composer [data-testid="stChatInput"] {
+  background:white; border:1px solid #c4dce2; border-radius:20px;
+  padding:12px;box-shadow:0 10px 30px #123f5910,0 2px 5px #123f5909;
+}
+.st-key-composer [data-testid="stChatInput"]:focus-within {border-color:#00847b}
+.st-key-composer [data-testid="stChatInput"] > div,
+.st-key-composer [data-baseweb="textarea"] {background:white;border:none}
+.st-key-composer textarea {background:transparent}
+[data-testid="stAppDeployButton"] {display:none}
+.st-key-examples button, .st-key-mast button {background:#ffffffec;border:1px solid #cfe2e6;
+  color:#21495b;box-shadow:0 3px 8px #123f5908;border-radius:12px}
+.st-key-examples button {border-radius:24px;padding:8px 16px}
+.st-key-examples button p {font-size:.88rem}
+.st-key-examples button span, .st-key-mast button span {color:#007b76}
+.st-key-examples button:hover, .st-key-mast button:hover {border-color:#00847b;background:#effefb}
+[data-testid="stSidebar"] {background:white;border-right:1px solid #dce8ea}
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stForm"] {background:white}
+[class*="st-key-outgoing_"] {
+  width: fit-content; margin-left: auto; max-width: min(82%, 640px); padding: 11px 18px;
+  background: #d2f2ed; border-radius: 20px 20px 5px 20px;
+}
+[class*="st-key-outgoing_"] [data-testid="stText"] {
+  font: inherit; color: #103e43; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+[data-testid="stChatMessage"] {background:transparent;border:0;padding:8px 0;gap:12px}
+[data-testid="stChatMessage"] [data-testid="stChatMessageContent"] {min-width:0}
+[data-testid="stBottom"] [data-testid="stChatInput"] {
+  background:white;border:1px solid #c4dce2;border-radius:20px;padding:8px;
+  box-shadow:0 5px 18px #123f5910;
+}
+[data-testid="stBottom"] [data-testid="stChatInput"] > div {background:white;border:0}
+[data-testid="stBottomBlockContainer"] {max-width:1040px}
+.stMain:has([class*="st-key-outgoing_"]) :is(.st-key-examples,.st-key-shield,.welcome,.st-key-composer) {display:none}
+@media(max-width:600px){
+  .stMainBlockContainer {padding:3.6rem 1rem 5rem}
+  .brand {font-size:1rem;gap:6px}
+  .brand small {display:none}
+  .st-key-shield {margin-top:0}
+  .st-key-shield img {height:60px;object-fit:contain}
+  .welcome p {font-size:.86rem}
+  .st-key-examples button {padding:6px 10px}
+}

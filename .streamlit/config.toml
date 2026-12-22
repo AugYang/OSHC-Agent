@@ -1,0 +1,11 @@
+[theme]
+base = "light"
+primaryColor = "#00796F"
+backgroundColor = "#F5F8FA"
+secondaryBackgroundColor = "#E9F2F3"
+textColor = "#163545"
+borderColor = "#D5E3E7"
+baseRadius = "0.8rem"
+
+[client]
+showErrorDetails = "none"

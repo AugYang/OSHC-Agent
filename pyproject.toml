@@ -1,0 +1,50 @@
+[project]
+name = "agent"
+version = "0.1.0"
+description = "Bilingual OSHC support agent for simulated policy, appointment and claim workflows"
+readme = "README.md"
+authors = [{ name = "AugYang" }]
+requires-python = ">=3.12"
+dependencies = [
+    "dashscope>=2.1.0",
+    "httpx>=0.28.1",
+    "langchain>=1.5.2",
+    "langchain-chroma>=1.1.0",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.8.2",
+    "langchain-openai>=1.8.3",
+    "langchain-tools>=0.1.34",
+    "mcp>=1.20,<2",
+    "numpy>=2.5.5",
+    "pypdf>=7.1.1",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
+    "streamlit>=1.67.0",
+]
+
+[project.scripts]
+agent = "agent:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+backend = [
+    "django>=5.2,<5.3",
+    "django-cors-headers>=4.9.0",
+    "djangorestframework>=3.18.3",
+    "djangorestframework-simplejwt>=5.5.1",
+    "drf-spectacular>=0.30.0",
+    "gunicorn>=27.0.1",
+    "pymysql[rsa]>=1.1.2",
+    "python-dotenv>=1.2.4",
+]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+]

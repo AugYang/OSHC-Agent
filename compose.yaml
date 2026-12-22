@@ -1,0 +1,59 @@
+name: oshc-backend
+services:
+  mysql:
+    extends:
+      file: backend/compose.yaml
+      service: mysql
+  django-backend:
+    build:
+      context: .
+      target: backend
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?required}
+      MYSQL_USER: ${MYSQL_USER:?required}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?required}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?required}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,django-backend
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8501}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?required}
+    command: ["sh", "-ec", "python manage.py migrate --noinput && exec gunicorn --workers 2 --bind 0.0.0.0:8000 core.wsgi:application"]
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  streamlit:
+    build:
+      context: .
+      target: streamlit
+    environment:
+      OSHC_API_URL: http://django-backend:8000/api/v1
+      OSHC_HTTP_TIMEOUT: ${OSHC_HTTP_TIMEOUT:-10}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DASHSCOPE_BASE_URL: ${DASHSCOPE_BASE_URL:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      GEOAPIFY_API_KEY: ${GEOAPIFY_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_DOCKER_URL:-http://host.docker.internal:11434}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - chroma-data:/app/chroma_db
+    ports:
+      - "127.0.0.1:${UI_PORT:-8501}:8501"
+    depends_on:
+      django-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+volumes:
+  mysql-data:
+  chroma-data:

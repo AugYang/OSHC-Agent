@@ -1,0 +1,11 @@
+collection_name: oshc_support_v1
+persist_directory: chroma_db/oshc
+data_path: data/oshc
+k: 3
+chunk_size: 500
+chunk_overlap: 50
+
+embedding_backend: local_lexical
+ollama_model: qwen3-embedding:0.6b
+candidate_k: 8
+rrf_constant: 60

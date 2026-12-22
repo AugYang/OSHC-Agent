@@ -1,0 +1,44 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime data and logs
+chroma_db/
+logs/
+md5.text
+data/external/*
+!data/external/README.txt
+
+# Editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+
+# Local credentials, test output and development databases
+.streamlit/secrets.toml
+.envrc
+credentials*.json
+*.sqlite3
+*.sqlite
+*.db
+*.log
+.coverage
+htmlcov/
+.pytest_cache/
+.hypothesis/
