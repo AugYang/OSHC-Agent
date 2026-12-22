@@ -21,10 +21,10 @@ jobs:
       ANONYMIZED_TELEMETRY: "False"
       STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: 安装锁定的依赖
